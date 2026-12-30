@@ -13,22 +13,26 @@ input:focus,textarea:focus,button:focus-visible{outline:2px solid #0071e3;outlin
 .g{display:grid;grid-template-columns:92px 1fr 1fr;gap:8px;align-items:center}.g.h{font-size:13px;color:#6b6b6b}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .row{display:flex;gap:8px;flex-wrap:wrap}button{min-height:44px;padding:6px 16px;border:1px solid #cfcfcf;border-radius:22px;background:#fff;color:#000;font:inherit;font-size:15px}
 button[aria-pressed=true]{background:#000;border-color:#000;color:#fff}.main{background:#0071e3;border-color:#0071e3;color:#fff;font-weight:500;min-height:50px}
+.ph{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.ph:empty{display:none}.ph div{display:flex;flex-direction:column;gap:6px}.ph img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;background:#e5e5e5;display:block}.ph button{padding:4px 6px;font-size:14px}.ph .v{padding:0;border:0;border-radius:10px}dialog{border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:#000}dialog img{width:100%;height:100%;object-fit:contain;display:block}dialog button{position:absolute;right:16px;bottom:28px}
 .res{background:#eef5fd}.big{font-size:26px;font-weight:600}.w{color:#b3261e;font-size:15px}
 </style></head><body>
 <header><svg viewBox="0 0 115 16" role="img" aria-label="boca room"><path fill="#fff" fill-rule="evenodd" d="M2.9,4.8C3.9,4.3,5,4,6,4c3,0,6,2.1,6,6s-3,6-6,6s-6-2.1-6-6c0-0.1,0-0.3,0-0.4l0,0V0h2.9V4.8z M2.9,10 c0,2.1,1.5,3.3,3.1,3.3s3.1-1.2,3.1-3.3S7.6,6.7,6,6.7c-1.5,0-2.8,1-3.1,2.7v0.1l0,0C2.9,9.7,2.9,9.8,2.9,10z M14,10c0-3.9,3-6,6-6 s6,2.1,6,6s-3,6-6,6S14,13.9,14,10z M16.9,10c0,2.1,1.5,3.3,3.1,3.3s3.1-1.2,3.1-3.3S21.6,6.7,20,6.7S16.9,7.9,16.9,10z M88.7,4 c-3,0-6,2.1-6,6s3,6,6,6s6-2.1,6-6S91.7,4,88.7,4z M88.7,13.3c-1.6,0-3.1-1.2-3.1-3.3s1.5-3.3,3.1-3.3c1.7,0,3.1,1.2,3.1,3.3 C91.8,12.1,90.3,13.3,88.7,13.3z M68.8,10c0-3.9,3-6,6-6s6,2.1,6,6s-3,6-6,6S68.8,13.9,68.8,10z M71.7,10c0,2.1,1.5,3.3,3.1,3.3 s3.1-1.2,3.1-3.3s-1.5-3.3-3.1-3.3S71.7,7.9,71.7,10z M34.1,6.7c1.2,0,2.2,0.6,2.7,1.5L39,6.9c-1.1-2-2.9-2.9-4.9-2.9 c-3,0-6,2.1-6,6s3,6,6,6c2,0,3.8-1,4.9-2.8l-2.2-1.4c-0.6,0.9-1.6,1.5-2.7,1.5c-1.7,0-3.2-1.2-3.2-3.3C30.9,7.9,32.5,6.7,34.1,6.7z M46.7,4c3,0,6,2.1,6,6v0.3l0,0v5.5H50v-1c-0.8,0.7-2.2,1.2-3.3,1.2c-3,0-6-2.1-6-6S43.7,4,46.7,4z M43.6,10c0,2.1,1.5,3.3,3.1,3.3 s3.1-1.2,3.1-3.3s-1.5-3.3-3.1-3.3S43.6,7.9,43.6,10z M62.6,7.2v-3h-2.9v11.5h2.9v-5.1c0-2.3,1.4-3.9,3.6-3.9c0.2,0,0.4,0,0.7,0.1 l0,0l0,0V4.1C66.7,4,66.4,4,66.2,4C64.1,4,63,5.5,62.6,7.2z M106.3,6c0.7-1.1,1.9-2,3.8-2c2.4,0,4.2,1.5,4.2,5.1v6.7h-3V9.2 c0-1.6-0.8-2.5-2.1-2.5c-1.3,0-2.2,0.9-2.2,2.5v6.6h-2.9V9.2c0-1.6-0.8-2.5-2.1-2.5c-1.3,0-2.2,0.9-2.2,2.5v6.6h-2.9V4.2h2.9v1.5 c0.6-1,1.7-1.7,3.3-1.7C104.4,4,105.6,4.6,106.3,6z"/></svg></header>
-<main><h1>Замер проёмов</h1><p class="hint">Все размеры в миллиметрах, от лазера. Форма сама посчитает итог и соберёт сообщение.</p><p class="hint" id="off" aria-live="polite"></p>
+<main><h1>Замер проёмов</h1><p class="hint">Все размеры в миллиметрах, от лазера. Форма сама посчитает итог и соберёт PDF с размерами и фото.</p><p class="hint" id="off" aria-live="polite"></p>
 <section><div><label for="ob">Объект</label><input id="ob" autocomplete="off"></div><div class="row" id="ops" role="group" aria-label="Проёмы"></div></section>
 <section><h2>Высота</h2><p class="hint">Точка 1 у левой стены, последняя у правой, шаг до 1 м.</p><div id="hh"></div><div class="row"><button id="hp">Добавить точку</button><button id="hm">Убрать точку</button></div></section>
 <section><h2>Ширина</h2><p class="hint">От вертикальной линии лазера до стен.</p><div id="ww"></div></section>
 <section><h2>Будущая отделка</h2><p class="hint">Если пол, потолок или стены ещё не готовы, впиши толщину слоя. Она вычтется из размера.</p><div class="two" id="ll"></div></section>
 <section class="res" aria-live="polite"><h2 id="rt"></h2><p class="big" id="rs"></p><p id="rd" class="hint"></p><p id="rw" class="w"></p></section>
 <section><h2>Трек и замечания</h2><div class="two" id="nn"></div><div><label for="nt">Замечания</label><textarea id="nt"></textarea></div></section>
-<section><h2>Отправить</h2><textarea id="msg" readonly aria-label="Сообщение" style="height:190px;font-size:15px"></textarea><button class="main" id="share" hidden>Отправить в чат</button><button class="main" id="send">Скопировать сообщение</button><p id="sr" class="hint" aria-live="polite"></p><button id="new">Новый объект</button></section>
+<section><h2 id="pt"></h2><p class="hint">Проём целиком с двух сторон, углы, ниша, всё, что мешает.</p><div class="ph" id="p0"></div><button data-add="0">Добавить фото проёма</button></section>
+<section><h2>Рукописный замер</h2><p class="hint">Сними лист целиком, чтобы читалась каждая цифра. Один на весь объект, можно несколько фото.</p><div class="ph" id="p1"></div><button data-add="1">Добавить фото замера</button></section>
+<input type="file" id="pf" accept="image/*" multiple hidden><p id="pe" class="w" aria-live="polite" hidden></p><dialog id="pv" aria-label="Фото"><img alt="" id="pi"><button id="px">Закрыть</button></dialog>
+<section><h2>Отправить</h2><p class="hint" id="pn"></p><textarea id="msg" readonly aria-label="Сообщение" style="height:190px;font-size:15px"></textarea><button class="main" id="share">Отправить PDF в чат</button><button id="send">Скопировать только размеры</button><p id="sr" class="hint" aria-live="polite"></p><button id="new">Новый объект</button></section>
 </main>
 <script>
 {const $=i=>document.getElementById(i),MAX=5,ODD=100,W3=['У пола','Посередине','Под потолком'],LL=[['lf','Пол'],['lc','Потолок'],['ll','Стена слева'],['lr','Стена справа']],NN=[['nw','Ниша, ширина'],['nd','Ниша, глубина'],['ph','Фанера, толщина'],['pl','Плинтус, толщина']];
-const op=()=>({h:[['',''],['',''],['','']],w:[['',''],['',''],['','']],x:{},nt:''}),fresh=()=>({ob:'',i:0,ops:[op()]});let s=fresh();
-try{const d=JSON.parse(localStorage.getItem('bp-zamer'));if(d&&d.ops&&d.ops.length)s=d}catch(e){}
+const op=()=>({h:[['',''],['',''],['','']],w:[['',''],['',''],['','']],x:{},nt:'',ph:[]}),fresh=()=>({ob:'',i:0,ops:[op()],hand:[]});let s=fresh();
+try{const d=JSON.parse(localStorage.getItem('bp-zamer'));if(d&&d.ops&&d.ops.length)s=d}catch(e){}s.hand=s.hand||[];for(const o of s.ops)o.ph=o.ph||[];
 const num=v=>{const t=String(v??'').replace(/\s/g,'').replace(',','.');return/^\d+(\.\d+)?$/.test(t)?+t:NaN},emp=v=>!String(v??'').trim();
 const inp=(k,l,v)=>'<input inputmode="decimal" autocomplete="off" data-k="'+k+'" aria-label="'+l+'" value="'+String(v??'').replace(/[&"<]/g,c=>'&#'+c.charCodeAt()+';')+'">';
 // размер: наименьшее с одной стороны лазера плюс наименьшее с другой, минус будущая отделка; вниз до целого мм
@@ -45,17 +49,70 @@ function message(){const t=['Замер '+new Date().toLocaleDateString('ru-RU')
  s.ops.forEach((o,i)=>{const n='П'+(i+1),r=calc(o);t.push('');if(r.err||!r.ok){t.push('! '+n+' не готов. '+(r.err||r.warn.join('; ')));return}
   t.push(n+': '+r.W+' × '+r.H);for(const w of r.warn)t.push('! '+n+': '+dots(w));t.push('Замерено: '+dots(r.d.map(([a,v])=>a+' '+v).join(', ')));
   if(r.lay.length)t.push('Вычтена отделка: '+r.lay.join(', '));const x=NN.filter(([k])=>!emp(o.x[k])).map(([k,l])=>l.toLowerCase().replace(',','')+' '+String(o.x[k]).trim());if(x.length)t.push('Место: '+x.join(', '));
-  if(o.nt.trim())t.push('Замечания: '+o.nt.trim().replace(/\s+/g,' '))});return t.join('\n')}
-function result(){const o=s.ops[s.i],r=calc(o);$('rt').textContent='Итог, проём П'+(s.i+1);$('rs').textContent=r.err||!r.ok&&!r.W?'—':r.W+' × '+r.H;$('rd').textContent=r.err||'Ширина × высота. '+up(dots(r.d.map(([a,v])=>a+' '+v).join(', ')))+(r.lay.length?'. Вычтена отделка: '+r.lay.join(', '):'');$('rw').textContent=r.err?'':up(dots(r.warn.join('; ')));$('msg').value=message();$('sr').textContent='';try{localStorage.setItem('bp-zamer',JSON.stringify(s))}catch(e){}}
+  if(o.nt.trim())t.push('Замечания: '+o.nt.trim().replace(/\s+/g,' '))});const p=s.ops.map((o,i)=>o.ph.length?'проём П'+(i+1)+' — '+o.ph.length:'').concat(s.hand.length?'рукописный замер — '+s.hand.length:'').filter(Boolean);if(p.length)t.push('','Фото в PDF: '+p.join(', '));return t.join('\n')}
+function result(){const o=s.ops[s.i],r=calc(o);$('rt').textContent='Итог, проём П'+(s.i+1);$('rs').textContent=r.err||!r.ok&&!r.W?'—':r.W+' × '+r.H;$('rd').textContent=r.err||'Ширина × высота. '+up(dots(r.d.map(([a,v])=>a+' '+v).join(', ')))+(r.lay.length?'. Вычтена отделка: '+r.lay.join(', '):'');$('rw').textContent=r.err?'':up(dots(r.warn.join('; ')));$('msg').value=message();$('sr').textContent='';const no=s.ops.map((o,i)=>o.ph.length?'':'проёма П'+(i+1)).concat(s.hand.length?'':'рукописного замера').filter(Boolean);$('pn').textContent=no.length?'Нет фото: '+no.join(', ')+'.':'Все фото на месте.';try{localStorage.setItem('bp-zamer',JSON.stringify(s))}catch(e){}}
 function draw(){const o=s.ops[s.i];$('ob').value=s.ob;$('nt').value=o.nt;$('ops').innerHTML=s.ops.map((_,i)=>'<button data-o="'+i+'" aria-pressed="'+(i===s.i)+'">П'+(i+1)+'</button>').join('')+'<button data-o="+">Добавить проём</button>'+(s.ops.length>1?'<button data-o="-">Удалить П'+s.ops.length+'</button>':'');
  const tab=(k,a,h,nm)=>'<div class="g h"><span></span><span>'+h[0]+'</span><span>'+h[1]+'</span></div>'+a.map((p,i)=>'<div class="g" style="margin-top:8px"><span>'+nm(i)+'</span>'+[0,1].map(j=>inp(k+'.'+i+'.'+j,nm(i)+', '+h[j].toLowerCase(),p[j])).join('')+'</div>').join('');
  $('hh').innerHTML=tab('h',o.h,['От пола до лазера','От лазера до потолка'],i=>'Точка '+(i+1));$('ww').innerHTML=tab('w',o.w,['От левой стены','До правой стены'],i=>W3[i]);$('hm').hidden=o.h.length<3;
- const f=a=>a.map(([k,n])=>'<div><label>'+n+inp('x.'+k,n,o.x[k])+'</label></div>').join('');$('ll').innerHTML=f(LL);$('nn').innerHTML=f(NN);result()}
+ const f=a=>a.map(([k,n])=>'<div><label>'+n+inp('x.'+k,n,o.x[k])+'</label></div>').join('');$('ll').innerHTML=f(LL);$('nn').innerHTML=f(NN);photos();result()}
 document.addEventListener('input',e=>{const k=e.target.dataset.k,o=s.ops[s.i];if(k){const[a,b,c]=k.split('.');if(a==='x')o.x[b]=e.target.value;else o[a][b][c]=e.target.value}else if(e.target.id==='ob')s.ob=e.target.value;else if(e.target.id==='nt')o.nt=e.target.value;else return;result()});
-$('ops').onclick=e=>{const b=e.target.closest('[data-o]');if(!b)return;const v=b.dataset.o;if(v==='+'){s.ops.push(op());s.i=s.ops.length-1}else if(v==='-'){if(!confirm('Удалить П'+s.ops.length+' и его размеры?'))return;s.ops.pop();s.i=Math.min(s.i,s.ops.length-1)}else s.i=+v;draw()};
+$('ops').onclick=e=>{const b=e.target.closest('[data-o]');if(!b)return;const v=b.dataset.o;if(v==='+'){s.ops.push(op());s.i=s.ops.length-1}else if(v==='-'){if(!confirm('Удалить П'+s.ops.length+' и его размеры?'))return;drop(s.ops.pop().ph);s.i=Math.min(s.i,s.ops.length-1)}else s.i=+v;draw()};
 $('hp').onclick=()=>{s.ops[s.i].h.push(['','']);draw()};$('hm').onclick=()=>{const h=s.ops[s.i].h;if(h.at(-1).some(v=>!emp(v))&&!confirm('В последней точке есть размеры. Убрать её?'))return;h.pop();draw()};
-$('new').onclick=()=>{if(confirm('Стереть все размеры и начать новый объект?')){s=fresh();draw();scrollTo(0,0)}};
-if(navigator.share){$('share').hidden=false;$('send').className='';$('share').onclick=async()=>{try{await navigator.share({text:$('msg').value})}catch(e){if(e.name!=='AbortError')$('sr').textContent='Не получилось открыть список чатов. Скопируй сообщение кнопкой ниже.'}}}
+$('new').onclick=()=>{if(confirm('Стереть все размеры и фото и начать новый объект?')){drop([...s.hand,...s.ops.flatMap(o=>o.ph)]);s=fresh();draw();scrollTo(0,0)}};
+// фото: уменьшаются до 2000 точек и хранятся в телефоне (IndexedDB), в s лежат только их номера
+const PH=new Map(),SIDE=2000,rq=r=>new Promise((y,n)=>{r.onsuccess=()=>y(r.result);r.onerror=()=>n(r.error)});let idb=null;
+const store=m=>idb.transaction('ph',m).objectStore('ph');
+const keep=(id,p)=>PH.set(id,{...p,url:URL.createObjectURL(new Blob([p.buf],{type:'image/jpeg'}))});
+function drop(ids){for(const id of ids){const p=PH.get(id);if(p)URL.revokeObjectURL(p.url);PH.delete(id);if(idb)try{store('readwrite').delete(id)}catch(e){}}}
+const err=(t,c='w')=>{$('pe').textContent=t;$('pe').className=c;$('pe').hidden=!t};
+function photos(){$('pt').textContent='Фото проёма П'+(s.i+1);[s.ops[s.i].ph,s.hand].forEach((a,j)=>{$('p'+j).innerHTML=a.map((id,i)=>{const p=PH.get(id),n=(j?'Рукописный замер, фото ':'Проём, фото ')+(i+1);return'<div><button class="v" data-see="'+id+'" aria-label="Открыть: '+n+'"><img alt="'+n+'"'+(p?' src="'+p.url+'"':'')+'></button><button data-del="'+id+'" aria-label="Убрать: '+n+'">Убрать</button></div>'}).join('')})}
+const jpeg=(c,q)=>new Promise((y,n)=>c.toBlob(b=>b?b.arrayBuffer().then(y,n):n(new Error('нет памяти')),'image/jpeg',q));
+async function shrink(file){const u=URL.createObjectURL(file),m=new Image();try{m.src=u;await m.decode();const k=Math.min(1,SIDE/Math.max(m.naturalWidth,m.naturalHeight)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(m.naturalWidth*k));c.height=Math.max(1,Math.round(m.naturalHeight*k));const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(m,0,0,c.width,c.height);const r={buf:await jpeg(c,.85),w:c.width,h:c.height};c.width=c.height=0;return r}finally{URL.revokeObjectURL(u)}}
+let to=null;
+document.addEventListener('click',e=>{const b=e.target.closest('[data-add],[data-see],[data-del]');if(!b)return;const d=b.dataset;
+ if(d.add){to={o:s,a:d.add==='1'?s.hand:s.ops[s.i].ph};$('pf').click()}
+ else if(d.see){const p=PH.get(d.see);if(p){$('pi').src=p.url;$('pv').showModal()}}
+ else if(confirm('Убрать это фото?')){for(const a of[s.hand,...s.ops.map(o=>o.ph)]){const i=a.indexOf(d.del);if(i>=0)a.splice(i,1)}drop([d.del]);photos();result()}});
+$('px').onclick=()=>$('pv').close();
+$('pf').onchange=async e=>{const fs=[...e.target.files],t=to;e.target.value='';if(!fs.length||!t)return;const bad=[];let mem=false;
+ for(let i=0;i<fs.length;i++){err('Добавляю фото '+(i+1)+' из '+fs.length+'…','hint');let p;try{p=await shrink(fs[i])}catch(x){bad.push(fs[i].name);continue}
+  if(t.o!==s||![s.hand,...s.ops.map(o=>o.ph)].includes(t.a))break;const id=Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+  try{await rq(store('readwrite').put(p,id))}catch(x){mem=true}keep(id,p);t.a.push(id);photos();result()}
+ err([bad.length?'Не открылось: '+bad.join(', ')+'.':'',mem?'Телефон не дал сохранить фото. Отправь PDF, не закрывая форму.':''].filter(Boolean).join(' '))};
+// PDF: лист с размерами, потом каждое фото на своей странице; сообщение лежит внутри, его читает калькулятор
+const HEAD=()=>new Date().toLocaleDateString('ru-RU')+(s.ob.trim()?' · '+s.ob.trim():'');
+function sheets(){const W=1240,H=1754,X=90,out=[];let c,g,y;const F=(z,b)=>{g.font=(b?'600 ':'')+z+'px Montserrat,-apple-system,Roboto,Arial,sans-serif'};
+ const page=()=>{c=document.createElement('canvas');c.width=W;c.height=H;g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,W,H);g.fillStyle='#000';g.fillRect(0,0,W,90);g.save();g.translate(X,28);g.scale(2.2,2.2);g.fillStyle='#fff';g.fill(new Path2D(document.querySelector('header path').getAttribute('d')),'evenodd');g.restore();out.push(c);y=150};
+ const need=h=>{if(y+h>H-60)page()};
+ const text=(t,z=26,b=0,col='#000',gap=1.4)=>{F(z,b);const ls=[];let l='';for(let w of t.split(/\s+/)){while(g.measureText(w).width>W-2*X){let n=w.length;while(g.measureText(w.slice(0,n)).width>W-2*X)n--;if(l){ls.push(l);l=''}ls.push(w.slice(0,n));w=w.slice(n)}const q=l?l+' '+w:w;if(g.measureText(q).width>W-2*X){ls.push(l);l=w}else l=q}if(l)ls.push(l);for(const q of ls){need(z*gap);F(z,b);g.fillStyle=col;g.fillText(q,X,y+z);y+=z*gap}};
+ const rows=(hd,a)=>{const w=[320,370,370],R=44;need(R*Math.min(3,a.length+1));[hd,...a].forEach((r,i)=>{need(R);let x=X;r.forEach((v,j)=>{F(24);g.fillStyle=i&&j?'#000':'#6b6b6b';g.fillText(emp(v)?'—':String(v),x,y+30,w[j]-16);x+=w[j]});g.fillStyle='#d9d9d9';g.fillRect(X,y+R-2,W-2*X,1.5);y+=R});y+=18};
+ page();text('Замер проёмов',46,1);text(HEAD(),26,0,'#6b6b6b');y+=16;
+ s.ops.forEach((o,i)=>{const r=calc(o);need(330);y+=14;text('Проём П'+(i+1)+(r.err||!r.ok?': не готов':': '+r.W+' × '+r.H),36,1);
+  if(r.err)text(r.err,24,0,'#b3261e');else{text('Ширина × высота, мм. '+up(dots(r.d.map(([a,v])=>a+' '+v).join(', '))),24,0,'#6b6b6b');if(r.warn.length)text(up(dots(r.warn.join('; '))),24,0,'#b3261e')}y+=10;
+  rows(['Высота','От пола до лазера','От лазера до потолка'],o.h.map((p,k)=>['Точка '+(k+1),...p]));rows(['Ширина','От левой стены','До правой стены'],o.w.map((p,k)=>[W3[k],...p]));
+  for(const[n,L]of[['Будущая отделка',LL],['Трек и плинтус',NN]]){const x=L.filter(([k])=>!emp(o.x[k])).map(([k,l])=>l.toLowerCase().replace(',','')+' '+o.x[k]);if(x.length)text(n+': '+x.join(', '),24)}
+  if(o.nt.trim())text('Замечания: '+o.nt.trim(),24)});return out}
+async function makePdf(){const en=new TextEncoder(),parts=[],off=[];let len=0;const put=d=>{const b=typeof d==='string'?en.encode(d):new Uint8Array(d);parts.push(b);len+=b.length},obj=(n,...d)=>{off[n]=len;put(n+' 0 obj\n');d.forEach(put);put('\nendobj\n')};
+ put('%PDF-1.4\n');put([37,226,227,207,211,10]);let n=4;const kids=[],img=(b,w,h)=>{obj(n,'<</Type/XObject/Subtype/Image/Width '+w+'/Height '+h+'/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length '+b.byteLength+'>>stream\n',b,'\nendstream');return n++};
+ const page=a=>{const c=a.map(([,x,y,w,h],i)=>'q '+[w,0,0,h,x,y].map(v=>v.toFixed(2)).join(' ')+' cm /I'+i+' Do Q').join('\n');obj(n,'<</Length '+c.length+'>>stream\n'+c+'\nendstream');obj(n+1,'<</Type/Page/Parent 2 0 R/MediaBox[0 0 595 842]/Contents '+n+' 0 R/Resources<</XObject<<'+a.map(([k],i)=>'/I'+i+' '+k+' 0 R').join('')+'>>>>>>');kids.push(n+1);n+=2};
+ for(const c of sheets()){const b=await jpeg(c,.88);page([[img(b,c.width,c.height),0,0,595,842]]);c.width=c.height=0}
+ const all=[...s.ops.flatMap((o,i)=>o.ph.map((id,k)=>[id,'Проём П'+(i+1)+', фото '+(k+1)])),...s.hand.map((id,k)=>[id,'Рукописный замер, фото '+(k+1)])];
+ for(const[id,t]of all){const p=PH.get(id);if(!p)continue;const c=document.createElement('canvas');c.width=1190;c.height=110;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,1190,110);g.fillStyle='#000';g.font='600 30px Montserrat,-apple-system,Roboto,Arial,sans-serif';g.fillText(t,40,50);g.fillStyle='#6b6b6b';g.font='24px Montserrat,-apple-system,Roboto,Arial,sans-serif';g.fillText(HEAD(),40,90,1110);
+  const cap=img(await jpeg(c,.9),1190,110),k=Math.min(555/p.w,747/p.h),w=p.w*k,h=p.h*k;page([[cap,0,787,595,55],[img(p.buf,p.w,p.h),(595-w)/2,20+747-h,w,h]])}
+ let bin='';for(const b of en.encode(message()))bin+=String.fromCharCode(b);
+ obj(1,'<</Type/Catalog/Pages 2 0 R>>');obj(2,'<</Type/Pages/Kids['+kids.map(k=>k+' 0 R').join(' ')+']/Count '+kids.length+'>>');obj(3,'<</Keywords(BOCA-ZAMER:'+btoa(bin)+':END)>>');
+ const x=len;put('xref\n0 '+n+'\n0000000000 65535 f \n'+Array.from({length:n-1},(_,i)=>String(off[i+1]).padStart(10,'0')+' 00000 n \n').join('')+'trailer\n<</Size '+n+'/Root 1 0 R/Info 3 0 R>>\nstartxref\n'+x+'\n%%EOF\n');
+ return new File(parts,('Замер'+(s.ob.trim()?' — '+s.ob.trim():'')+' — '+new Date().toLocaleDateString('ru-RU')).replace(/[\\/:*?"<>|]/g,'_')+'.pdf',{type:'application/pdf'})}
+let can=false;try{can=!!navigator.canShare&&navigator.canShare({files:[new File(['1'],'a.pdf',{type:'application/pdf'})]})}catch(e){}if(!can)$('share').textContent='Скачать PDF';
+let done={k:'',f:null},busy=false;
+$('share').onclick=async()=>{if(busy)return;busy=true;const say=t=>{$('sr').textContent=t},k=JSON.stringify(s);
+ try{if(done.k!==k||!done.f){say('Собираю PDF…');done={k,f:await makePdf()}}const f=done.f,mb=dots((f.size/1048576).toFixed(1))+' МБ';
+  if(!can){const a=document.createElement('a'),u=URL.createObjectURL(f);a.href=u;a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(u),20000);say('PDF скачан, '+mb+'.')}
+  else{try{await navigator.share({files:[f]});say('Готово, PDF '+mb+'. Проверь, что он появился в чате.')}catch(x){say(x.name==='AbortError'?'':x.name==='NotAllowedError'?'PDF готов, '+mb+'. Нажми кнопку ещё раз, чтобы выбрать чат.':'Не получилось открыть список чатов: '+x.message)}}}
+ catch(x){say('PDF не собрался: '+x.message)}finally{busy=false}};
+(async()=>{const want=[s.hand,...s.ops.map(o=>o.ph)];try{const r=indexedDB.open('bp-zamer',1);r.onupgradeneeded=()=>r.result.createObjectStore('ph');idb=await rq(r);const ks=await rq(store('readonly').getAllKeys()),use=new Set(want.flat());
+  for(const k of ks)if(use.has(k)&&!PH.has(k))keep(k,await rq(store('readonly').get(k)))}catch(e){idb=null}
+ let lost=0;for(const a of want)for(let i=a.length;i--;)if(!PH.has(a[i])){a.splice(i,1);lost++}if(lost)err('Телефон стёр фото: '+lost+'. Добавь их заново.');photos();result();if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{})})();
 $('send').onclick=async()=>{const e=$('msg');let ok=false;try{await navigator.clipboard.writeText(e.value);ok=true}catch(x){e.focus();e.select();try{ok=document.execCommand('copy')}catch(y){}}$('sr').textContent=ok?'Скопировано. Вставь в чат и отправь.':'Телефон не дал скопировать. Выдели текст выше и скопируй сам.'};
 // форма хранится в телефоне и открывается без интернета
 if('serviceWorker'in navigator){const say=t=>{$('off').textContent=t},no='Форма пока не сохранилась в телефоне, без интернета она не откроется.',yes='Форма сохранена в телефоне и откроется без интернета.';
